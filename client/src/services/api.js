@@ -2,11 +2,19 @@ import axios from 'axios';
 
 const normalizeApiBaseUrl = (raw) => {
   const value = String(raw || '').trim().replace(/\/+$/, '');
-  if (!value) return '/api';
-  if (value.startsWith('/') || /^https?:\/\//i.test(value)) {
-    return value;
+  if (!value || /[<>]/.test(value)) return '/api';
+  if (value.startsWith('/')) return value;
+
+  const withScheme = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+  try {
+    const parsed = new URL(withScheme);
+    if (!parsed.pathname || parsed.pathname === '/') {
+      parsed.pathname = '/api';
+    }
+    return parsed.toString().replace(/\/+$/, '');
+  } catch {
+    return '/api';
   }
-  return `https://${value}`;
 };
 
 const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_URL);

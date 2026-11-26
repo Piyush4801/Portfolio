@@ -11,7 +11,7 @@ const parseOrigins = (value) => {
   if (!value) return ['http://localhost:5173', 'http://127.0.0.1:5173'];
   return value
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 };
 
