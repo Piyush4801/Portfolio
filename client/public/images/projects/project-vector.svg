@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#09090B"/>
+  <radialGradient id="g4" cx="50%" cy="30%" r="60%">
+    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="800" height="500" fill="url(#g4)"/>
+  <rect x="110" y="72" width="580" height="56" rx="14" fill="#18181B" stroke="#6366F1"/>
+  <text x="142" y="106" fill="#FAFAFA" font-family="JetBrains Mono, monospace" font-size="14">query: "where is JWT cookie verification enforced?"</text>
+  <rect x="110" y="156" width="580" height="120" rx="14" fill="#141418" stroke="#27272A"/>
+  <text x="138" y="190" fill="#A78BFA" font-family="JetBrains Mono, monospace" font-size="13">server/middleware/authMiddleware.js · score 0.94</text>
+  <text x="138" y="222" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">const token = req.cookies?.[env.cookieName] || bearer;</text>
+  <text x="138" y="248" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="12">const decoded = verifyAdminToken(token);</text>
+  <rect x="110" y="296" width="580" height="120" rx="14" fill="#141418" stroke="#27272A"/>
+  <text x="138" y="330" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13">server/utils/jwt.js · score 0.89</text>
+  <text x="138" y="362" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">httpOnly: true, sameSite: isProduction ? 'none' : 'lax'</text>
+  <text x="138" y="388" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="12">expiresIn: env.jwtExpiresIn</text>
+</svg>

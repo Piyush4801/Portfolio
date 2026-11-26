@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#09090D"/>
+  <radialGradient id="g2" cx="75%" cy="25%" r="60%">
+    <stop offset="0%" stop-color="#6366F1" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#09090D" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="800" height="500" fill="url(#g2)"/>
+  <g opacity="0.25" stroke="#3F3F46" stroke-width="1">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800"/>
+    <path d="M160 0V500M320 0V500M480 0V500M640 0V500"/>
+  </g>
+  <rect x="86" y="106" width="210" height="170" rx="14" fill="#18181B" stroke="#6366F1" stroke-width="1.5"/>
+  <rect x="86" y="106" width="210" height="38" rx="14" fill="#202028"/>
+  <text x="106" y="130" fill="#FAFAFA" font-family="JetBrains Mono, monospace" font-size="13">users.collection</text>
+  <text x="106" y="168" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">_id: ObjectId (PK)</text>
+  <text x="106" y="194" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">email: String (IDX)</text>
+  <text x="106" y="220" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">role: Enum</text>
+  <text x="106" y="246" fill="#A78BFA" font-family="JetBrains Mono, monospace" font-size="12">createdAt: Date</text>
+
+  <rect x="478" y="176" width="236" height="190" rx="14" fill="#18181B" stroke="#8B5CF6" stroke-width="1.5"/>
+  <rect x="478" y="176" width="236" height="38" rx="14" fill="#202028"/>
+  <text x="498" y="200" fill="#FAFAFA" font-family="JetBrains Mono, monospace" font-size="13">indexes.plan</text>
+  <text x="498" y="238" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="12">IXSCAN { email: 1 }</text>
+  <text x="498" y="264" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">keysExamined: 1</text>
+  <text x="498" y="290" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">docsExamined: 1</text>
+  <text x="498" y="316" fill="#A78BFA" font-family="JetBrains Mono, monospace" font-size="12">executionTimeMs: 0.4</text>
+
+  <path d="M296 190 C385 190, 390 256, 478 256" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <circle cx="296" cy="190" r="5" fill="#6366F1"/>
+  <circle cx="478" cy="256" r="5" fill="#8B5CF6"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0B0B0F"/>
+  <defs>
+    <radialGradient id="g1" cx="25%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0B0B0F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line1" x1="120" y1="300" x2="680" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g1)"/>
+  <rect x="44" y="40" width="712" height="420" rx="18" fill="#131318" stroke="#27272A"/>
+  <rect x="44" y="40" width="712" height="44" rx="18" fill="#18181F"/>
+  <circle cx="72" cy="62" r="5" fill="#EF4444" fill-opacity="0.7"/>
+  <circle cx="90" cy="62" r="5" fill="#F59E0B" fill-opacity="0.7"/>
+  <circle cx="108" cy="62" r="5" fill="#10B981" fill-opacity="0.7"/>
+  <text x="140" y="66" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">pulseops.telemetry / p95-latency</text>
+  <rect x="76" y="110" width="204" height="84" rx="12" fill="#18181B" stroke="#27272A"/>
+  <text x="94" y="138" fill="#71717A" font-family="Inter, sans-serif" font-size="12">P95 LATENCY</text>
+  <text x="94" y="172" fill="#FAFAFA" font-family="Manrope, sans-serif" font-size="28" font-weight="700">28.4 ms</text>
+  <rect x="298" y="110" width="204" height="84" rx="12" fill="#18181B" stroke="#27272A"/>
+  <text x="316" y="138" fill="#71717A" font-family="Inter, sans-serif" font-size="12">UPTIME SLO</text>
+  <text x="316" y="172" fill="#34D399" font-family="Manrope, sans-serif" font-size="28" font-weight="700">99.98%</text>
+  <rect x="520" y="110" width="204" height="84" rx="12" fill="#18181B" stroke="#27272A"/>
+  <text x="538" y="138" fill="#71717A" font-family="Inter, sans-serif" font-size="12">THROUGHPUT</text>
+  <text x="538" y="172" fill="#A78BFA" font-family="Manrope, sans-serif" font-size="28" font-weight="700">14.2k/s</text>
+  <rect x="76" y="216" width="648" height="214" rx="14" fill="#0F0F14" stroke="#27272A"/>
+  <path d="M104 374 C165 360, 210 310, 275 322 C335 332, 385 268, 450 282 C515 296, 565 235, 692 248" stroke="url(#line1)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M104 396 C175 385, 225 365, 295 372 C365 379, 430 340, 505 344 C575 348, 630 318, 692 324" stroke="#3F3F46" stroke-width="2" stroke-dasharray="5 5"/>
+</svg>

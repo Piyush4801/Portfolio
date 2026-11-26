@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#09090D"/>
+  <rect x="88" y="64" width="624" height="372" rx="16" fill="#121216" stroke="#27272A"/>
+  <rect x="88" y="64" width="624" height="42" rx="16" fill="#18181D"/>
+  <text x="120" y="90" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">zsh — envguard check --strict</text>
+  <text x="120" y="150" fill="#A78BFA" font-family="JetBrains Mono, monospace" font-size="14">$ npx envguard check --schema .env.example</text>
+  <text x="120" y="196" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13">✓ PORT           number(5000)         valid</text>
+  <text x="120" y="232" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13">✓ MONGODB_URI    uri(mongodb+srv)     valid</text>
+  <text x="120" y="268" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13">✓ JWT_SECRET     minLength(32)        valid</text>
+  <text x="120" y="304" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13">✓ CLIENT_URL     origin               valid</text>
+  <text x="120" y="356" fill="#FAFAFA" font-family="JetBrains Mono, monospace" font-size="13">All 12 environment contract checks passed in 14ms.</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0A0A0E"/>
+  <rect x="72" y="88" width="160" height="96" rx="14" fill="#18181B" stroke="#27272A"/>
+  <text x="152" y="132" text-anchor="middle" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="15" font-weight="600">Event Producer</text>
+  <text x="152" y="156" text-anchor="middle" fill="#A78BFA" font-family="JetBrains Mono, monospace" font-size="11">POST /webhooks</text>
+
+  <rect x="320" y="88" width="160" height="96" rx="14" fill="#18181B" stroke="#8B5CF6"/>
+  <text x="400" y="132" text-anchor="middle" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="15" font-weight="600">HMAC Signer</text>
+  <text x="400" y="156" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="11">SHA-256 Verified</text>
+
+  <rect x="568" y="88" width="160" height="96" rx="14" fill="#18181B" stroke="#27272A"/>
+  <text x="648" y="132" text-anchor="middle" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="15" font-weight="600">Retry Queue</text>
+  <text x="648" y="156" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="11">Exp. Backoff + DLQ</text>
+
+  <path d="M232 136H320M480 136H568" stroke="#6366F1" stroke-width="2.5"/>
+  <rect x="72" y="240" width="656" height="176" rx="16" fill="#141419" stroke="#27272A"/>
+  <text x="104" y="282" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13">200 OK   evt_9481a  ->  https://api.partner.dev/hooks   (42ms)</text>
+  <text x="104" y="318" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="13">RETRY 2  evt_9481b  ->  backoff: 4000ms   signature: valid</text>
+  <text x="104" y="354" fill="#A78BFA" font-family="JetBrains Mono, monospace" font-size="13">200 OK   evt_9481c  ->  delivered after atomic lock release</text>
+  <text x="104" y="390" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="13">DLQ      0 dead-letter events pending replay</text>
+</svg>
