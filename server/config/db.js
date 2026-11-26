@@ -2,6 +2,12 @@ import mongoose from 'mongoose';
 import { env } from './env.js';
 
 export const connectDB = async () => {
+  if (!env.mongodbUri) {
+    throw new Error(
+      'MONGODB_URI is not configured. Set MONGODB_URI to your MongoDB Atlas connection string.'
+    );
+  }
+
   mongoose.set('strictQuery', true);
 
   try {
