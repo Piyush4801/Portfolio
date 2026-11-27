@@ -1,8 +1,12 @@
 import axios from 'axios';
 
+const DEFAULT_API_BASE_URL = import.meta.env.DEV
+  ? '/api'
+  : 'https://portfolio-gxzv.onrender.com/api';
+
 const normalizeApiBaseUrl = (raw) => {
   const value = String(raw || '').trim().replace(/\/+$/, '');
-  if (!value || /[<>]/.test(value)) return '/api';
+  if (!value || /[<>]/.test(value)) return DEFAULT_API_BASE_URL;
   if (value.startsWith('/')) return value;
 
   const withScheme = /^https?:\/\//i.test(value) ? value : `https://${value}`;
@@ -13,7 +17,7 @@ const normalizeApiBaseUrl = (raw) => {
     }
     return parsed.toString().replace(/\/+$/, '');
   } catch {
-    return '/api';
+    return DEFAULT_API_BASE_URL;
   }
 };
 
