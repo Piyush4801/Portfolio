@@ -56,13 +56,14 @@ export const Navbar = () => {
         <Link
           to="/"
           onClick={() => isHomePage && handleNavClick('home')}
-          className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-purple rounded-lg"
+          className="relative group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-purple rounded-xl"
         >
-          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-purple to-accent-blue flex items-center justify-center text-white font-display font-bold text-sm shadow-glow transition-transform group-hover:scale-105">
-            {initials}
-          </span>
-          <span className="hidden sm:inline font-display font-semibold text-sm tracking-tight text-ink">
-            Piyush
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-1 rounded-xl bg-gradient-to-r from-rose-500/50 via-transparent to-cyan-400/50 blur-md opacity-85 group-hover:opacity-100 transition-opacity"
+          />
+          <span className="relative inline-flex items-center justify-center px-4 py-1.5 rounded-xl bg-[#0B0B0E] border border-white/15 font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase text-white shadow-sm">
+            PIYUSH
           </span>
         </Link>
 
