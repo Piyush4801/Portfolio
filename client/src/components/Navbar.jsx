@@ -60,9 +60,9 @@ export const Navbar = () => {
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-1 rounded-xl bg-gradient-to-r from-rose-500/50 via-transparent to-cyan-400/50 blur-md opacity-85 group-hover:opacity-100 transition-opacity"
+            className="piyush-glow-ring pointer-events-none absolute -inset-1 rounded-xl blur-[10px] opacity-85 group-hover:opacity-100 transition-opacity"
           />
-          <span className="relative inline-flex items-center justify-center px-4 py-1.5 rounded-xl bg-[#0B0B0E] border border-white/15 font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase text-white shadow-sm">
+          <span className="relative inline-flex items-center justify-center px-4 py-1.5 rounded-xl bg-[#0D0D10] border border-white/10 font-display font-bold text-xs sm:text-sm tracking-[0.22em] uppercase text-white">
             PIYUSH
           </span>
         </Link>

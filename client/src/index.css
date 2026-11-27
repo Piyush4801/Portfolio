@@ -92,3 +92,32 @@ html.dark {
 ::-webkit-scrollbar-thumb:hover {
   background: #52525B;
 }
+
+@property --glow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-glow-angle {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+.piyush-glow-ring {
+  background: conic-gradient(
+    from var(--glow-angle),
+    #22d3ee 0deg,
+    #8b5cf6 120deg,
+    #f43f5e 240deg,
+    #22d3ee 360deg
+  );
+  animation: rotate-glow-angle 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piyush-glow-ring {
+    animation: none;
+  }
+}
