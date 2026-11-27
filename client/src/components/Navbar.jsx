@@ -62,7 +62,7 @@ export const Navbar = () => {
             {initials}
           </span>
           <span className="hidden sm:inline font-display font-semibold text-sm tracking-tight text-ink">
-            Portfolio
+            Piyush
           </span>
         </Link>
 
