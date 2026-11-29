@@ -116,6 +116,15 @@ html.dark {
   animation: rotate-glow-angle 4.5s linear infinite;
 }
 
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .piyush-glow-ring {
     animation: none;

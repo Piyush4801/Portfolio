@@ -1,6 +1,7 @@
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { usePortfolio } from '../context/PortfolioContext';
+import { useBackground } from '../context/BackgroundContext';
 
 const QUICK_LINKS = [
   { label: 'About', href: '/#about' },
@@ -12,6 +13,7 @@ const QUICK_LINKS = [
 
 export const Footer = () => {
   const { profile, settings } = usePortfolio();
+  const { setHoveredSocial } = useBackground();
   const year = new Date().getFullYear();
 
   const social = settings?.socialLinks || {};
@@ -64,6 +66,8 @@ export const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
+                onMouseEnter={() => setHoveredSocial('github')}
+                onMouseLeave={() => setHoveredSocial(null)}
                 className="w-9 h-9 rounded-xl border border-line bg-canvas-card flex items-center justify-center text-ink-secondary hover:text-ink hover:border-accent-purple/60 transition-colors"
               >
                 <Github className="w-4 h-4" />
@@ -75,6 +79,8 @@ export const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
+                onMouseEnter={() => setHoveredSocial('linkedin')}
+                onMouseLeave={() => setHoveredSocial(null)}
                 className="w-9 h-9 rounded-xl border border-line bg-canvas-card flex items-center justify-center text-ink-secondary hover:text-ink hover:border-accent-purple/60 transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
@@ -83,6 +89,8 @@ export const Footer = () => {
             <a
               href={`mailto:${email}`}
               aria-label="Email"
+              onMouseEnter={() => setHoveredSocial('email')}
+              onMouseLeave={() => setHoveredSocial(null)}
               className="w-9 h-9 rounded-xl border border-line bg-canvas-card flex items-center justify-center text-ink-secondary hover:text-ink hover:border-accent-purple/60 transition-colors"
             >
               <Mail className="w-4 h-4" />

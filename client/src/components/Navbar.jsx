@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
+import { FileText, Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { useBackground } from '../context/BackgroundContext';
 import { usePortfolio } from '../context/PortfolioContext';
 import { useActiveSection } from '../hooks/useActiveSection';
 
@@ -17,6 +18,7 @@ const NAV_ITEMS = [
 
 export const Navbar = () => {
   const { isDark, toggleTheme } = useTheme();
+  const { animationsEnabled, toggleAnimations } = useBackground();
   const { profile } = usePortfolio();
   const location = useLocation();
   const navigate = useNavigate();
@@ -104,6 +106,21 @@ export const Navbar = () => {
             <FileText className="w-3.5 h-3.5 text-accent-purple" />
             Resume
           </a>
+
+          <button
+            type="button"
+            onClick={toggleAnimations}
+            aria-label={animationsEnabled ? 'Pause background animations' : 'Enable background animations'}
+            title={animationsEnabled ? 'Background animations: On' : 'Background animations: Off'}
+            aria-pressed={animationsEnabled}
+            className={`w-9 h-9 rounded-xl border bg-canvas-secondary hover:border-accent-purple/60 flex items-center justify-center transition-colors ${
+              animationsEnabled
+                ? 'border-accent-purple/40 text-accent-purple'
+                : 'border-line text-ink-muted hover:text-ink'
+            }`}
+          >
+            <Sparkles className={`w-4 h-4 ${animationsEnabled ? '' : 'opacity-45'}`} />
+          </button>
 
           <button
             type="button"

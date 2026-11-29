@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { usePortfolio } from '../context/PortfolioContext';
+import { useBackground } from '../context/BackgroundContext';
 import { SectionHeading } from '../components/SectionHeading';
 import { Reveal } from '../components/Reveal';
 import { TechIcon } from '../components/TechIcon';
@@ -16,6 +17,7 @@ const CATEGORIES = [
 
 export const SkillsSection = () => {
   const { skills } = usePortfolio();
+  const { setHoveredSkill, setHoveredSkillCategory } = useBackground();
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const groupedSkills = useMemo(() => {
@@ -49,6 +51,8 @@ export const SkillsSection = () => {
               key={category}
               type="button"
               onClick={() => setSelectedCategory(category)}
+              onMouseEnter={() => setHoveredSkillCategory(category)}
+              onMouseLeave={() => setHoveredSkillCategory(null)}
               className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors ${
                 active
                   ? 'border-accent-purple/70 text-ink bg-canvas-card shadow-card'
@@ -71,7 +75,11 @@ export const SkillsSection = () => {
       <div className="space-y-8">
         {groupedSkills.map((group) => (
           <Reveal key={group.category} className="space-y-4">
-            <div className="flex items-center justify-between border-b border-line pb-2.5">
+            <div
+              onMouseEnter={() => setHoveredSkillCategory(group.category)}
+              onMouseLeave={() => setHoveredSkillCategory(null)}
+              className="flex items-center justify-between border-b border-line pb-2.5"
+            >
               <h3 className="font-display text-lg font-semibold text-ink">
                 {group.category}
               </h3>
@@ -86,6 +94,8 @@ export const SkillsSection = () => {
                   key={skill._id}
                   whileHover={{ y: -3 }}
                   transition={{ duration: 0.18 }}
+                  onMouseEnter={() => setHoveredSkill(skill.name)}
+                  onMouseLeave={() => setHoveredSkill(null)}
                   className="bento-card rounded-2xl p-4 flex flex-col gap-3 group"
                 >
                   <div className="flex items-center justify-between">

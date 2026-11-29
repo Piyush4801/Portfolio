@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Github, Server, Star } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import { useBackground } from '../context/BackgroundContext';
 import { SectionHeading } from '../components/SectionHeading';
 import { Reveal } from '../components/Reveal';
 
@@ -84,7 +85,17 @@ export const ProjectsSection = () => {
   );
 };
 
+const mapProjectToLabCategory = (project) => {
+  const cat = (project?.category || '').toLowerCase();
+  if (cat.includes('ai') || cat.includes('ml')) return 'ai';
+  if (cat.includes('full')) return 'fullstack';
+  if (cat.includes('front')) return 'frontend';
+  if (cat.includes('back')) return 'backend';
+  return 'neutral';
+};
+
 const ProjectCard = ({ project, index, spanClass, images }) => {
+  const { setHoveredProjectCategory } = useBackground();
   const [imgIdx, setImgIdx] = useState(0);
   const currentImg = images[imgIdx] || '/images/projects/project-pulse.svg';
 
@@ -93,6 +104,8 @@ const ProjectCard = ({ project, index, spanClass, images }) => {
       <motion.article
         whileHover={{ y: -4 }}
         transition={{ duration: 0.2 }}
+        onMouseEnter={() => setHoveredProjectCategory(mapProjectToLabCategory(project))}
+        onMouseLeave={() => setHoveredProjectCategory(null)}
         className="bento-card rounded-2xl overflow-hidden h-full flex flex-col group"
       >
         {/* Preview Image */}

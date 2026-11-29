@@ -3,6 +3,7 @@ import axios from 'axios';
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { publicApi } from '../services/api';
 import { usePortfolio } from '../context/PortfolioContext';
+import { useBackground } from '../context/BackgroundContext';
 import { SectionHeading } from '../components/SectionHeading';
 import { Reveal } from '../components/Reveal';
 
@@ -18,6 +19,7 @@ const PLACEHOLDER_EMAIL = 'hello@example.com';
 
 export const ContactSection = () => {
   const { profile, settings } = usePortfolio();
+  const { setContactFocused, triggerContactSuccessPulse } = useBackground();
   const [form, setForm] = useState(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' });
@@ -109,6 +111,7 @@ export const ContactSection = () => {
         type: 'success',
         message: `Your message has been delivered. Thank you for reaching out!${emailWarning}`,
       });
+      triggerContactSuccessPulse();
       setForm(INITIAL_FORM);
       formStartRef.current = Date.now();
     } catch (err) {
@@ -132,7 +135,17 @@ export const ContactSection = () => {
       />
 
       <Reveal className="bento-card rounded-2xl p-6 sm:p-8 max-w-3xl">
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          onFocus={() => setContactFocused(true)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+              setContactFocused(false);
+            }
+          }}
+          noValidate
+          className="space-y-4"
+        >
           {/* Hidden Honeypot for Spam Protection */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="websiteTrap">Website</label>

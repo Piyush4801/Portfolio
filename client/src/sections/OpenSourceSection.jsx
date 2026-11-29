@@ -8,6 +8,7 @@ import {
   Star,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import { useBackground } from '../context/BackgroundContext';
 import { SectionHeading } from '../components/SectionHeading';
 import { Reveal } from '../components/Reveal';
 
@@ -34,6 +35,7 @@ const STATUS_FILTERS = ['All', 'Merged', 'Open', 'Draft', 'Closed'];
 
 export const OpenSourceSection = () => {
   const { contributions, settings } = usePortfolio();
+  const { setHoveredContributionStatus } = useBackground();
   const [statusFilter, setStatusFilter] = useState('All');
 
   if (settings?.features?.showOpenSource === false) {
@@ -88,11 +90,16 @@ export const OpenSourceSection = () => {
           const StatusIcon = statusMeta.icon;
 
           return (
-            <Reveal
+            <div
               key={item._id || idx}
-              delay={idx * 0.04}
-              className="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4"
+              onMouseEnter={() => setHoveredContributionStatus(item.status || null)}
+              onMouseLeave={() => setHoveredContributionStatus(null)}
+              className="h-full"
             >
+              <Reveal
+                delay={idx * 0.04}
+                className="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4 h-full"
+              >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span
@@ -170,6 +177,7 @@ export const OpenSourceSection = () => {
                 </div>
               </div>
             </Reveal>
+            </div>
           );
         })}
       </div>
